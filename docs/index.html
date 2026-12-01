@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gotta Scalp Em’ All</title>
+  <meta name="description" content="Earn virtual money, buy Pokémon card packs, open them and build a collection. No account and no real money.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#inventory-heading">Skip to inventory</a>
+
+  <header class="site-header">
+    <h1>Gotta Scalp Em’ All</h1>
+    <p class="tagline">Earn money, buy packs, open them and collect every card. It is all pretend money.</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT / TOP: the game controls -->
+    <section class="panel controls" aria-labelledby="controls-heading">
+      <h2 id="controls-heading" class="visually-hidden">Game controls</h2>
+
+      <!-- Stats: balance and packs -->
+      <dl class="stats">
+        <div class="stat">
+          <dt>Balance</dt>
+          <dd><span id="balance">$0</span> <span class="stat-note">of $100 max</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Packs held</dt>
+          <dd><span id="pack-count">0</span> <span class="stat-note">of 5 max</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Cards collected</dt>
+          <dd><span id="card-count">0</span></dd>
+        </div>
+      </dl>
+
+      <!-- F1: Get Money -->
+      <button type="button" id="get-money-btn" class="btn btn-money">Get $1</button>
+
+      <!-- Central pack image (drawn with CSS) -->
+      <figure class="pack-figure">
+        <div class="pack" role="img" aria-label="A sealed Pokémon card pack">
+          <span class="pack-ball" aria-hidden="true"></span>
+          <span class="pack-title" aria-hidden="true">Booster<br>Pack</span>
+        </div>
+        <figcaption>One pack costs <strong id="pack-price">$5</strong> and holds 3 common cards and 1 rare card.</figcaption>
+      </figure>
+
+      <!-- F2 + F3: Buy and open -->
+      <div class="button-row">
+        <button type="button" id="buy-pack-btn" class="btn btn-buy">Buy pack</button>
+        <button type="button" id="open-pack-btn" class="btn btn-open">Open pack</button>
+      </div>
+
+      <!-- Feedback area. Only one state is shown at a time. -->
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+      <!--
+        STATE PREVIEW (for inspection in DevTools):
+        Success example: <div class="message is-success">Pack bought. You have 1 pack.</div>
+        Error examples:  <div class="message is-error">You need $5 to buy a pack. You have $3.</div>
+                         <div class="message is-error">You already hold 5 packs. Open one first.</div>
+                         <div class="message is-error">Your balance is at the $100 limit. Buy a pack to spend some.</div>
+                         <div class="message is-error">You have no packs to open. Buy one first.</div>
+      -->
+
+      <!-- F4: Reset -->
+      <button type="button" id="reset-btn" class="btn btn-reset">Reset game</button>
+    </section>
+
+    <!-- RIGHT / BOTTOM: results and inventory -->
+    <div class="content">
+
+      <!-- Newly opened cards -->
+      <section class="panel reveal" aria-labelledby="reveal-heading">
+        <h2 id="reveal-heading">Last pack opened</h2>
+
+        <!-- Loading state (hidden until the cards are fetched) -->
+        <p id="loading" class="loading" role="status" hidden>
+          <span class="spinner" aria-hidden="true"></span> Opening your pack…
+        </p>
+
+        <!-- Error state (hidden until a request fails) -->
+        <div id="api-error" class="message is-error" role="alert" hidden>
+          <p>The cards could not be loaded. Check your connection, then try again. Your pack has not been used.</p>
+          <button type="button" id="retry-btn" class="btn btn-small">Try again</button>
+        </div>
+
+       
+      <!-- F5: Inventory -->
+      <section class="panel inventory" aria-labelledby="inventory-heading">
+        <h2 id="inventory-heading" tabindex="-1">Your inventory</h2>
+
+        <!-- Empty state (hidden when the normal inventory has cards) -->
+        <p id="empty-inventory" class="empty-state" hidden>
+          Your inventory is empty. Get some money, buy a pack and open it to find your first cards.
+        </p>
+
+        <!-- Representative inventory, including a duplicate (Pikachu twice) -->
+        <ul id="inventory-list" class="card-grid">
+          <li class="card" data-rarity="Common">
+                        <img src="images/pikachu.jpg" alt="Pikachu trading card" loading="lazy" width="245" height="342">
+            <p class="card-name">Pikachu</p>
+            <p class="badge badge-common">Common</p>
+          </li>
+        
+          </li>
+          <li class="card" data-rarity="Common">
+            <img src="images/charmander.jpg" alt="Charmander trading card" loading="lazy" width="245" height="342">
+            <p class="card-name">Charmander</p>
+            <p class="badge badge-common">Common</p>
+          </li>
+          <li class="card" data-rarity="Common">
+            <img src="images/squirtle.jpg" alt="Squirtle trading card" loading="lazy" width="245" height="342">
+            <p class="card-name">Squirtle</p>
+            <p class="badge badge-common">Common</p>
+          </li>
+          <li class="card" data-rarity="Common">
+            <img src="images/bulbasaur.jpg" alt="Bulbasaur trading card" loading="lazy" width="245" height="342">
+            <p class="card-name">Bulbasaur</p>
+            <p class="badge badge-common">Common</p>
+          </li>
+          <li class="card card-rare" data-rarity="Rare">
+            <img src="images/charizard.jpg" alt="Charizard trading card" loading="lazy" width="245" height="342">
+            <p class="card-name">Charizard</p>
+            <p class="badge badge-rare">Rare</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- F4: Reset confirmation dialog -->
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-text">
+    <form method="dialog" class="dialog-body">
+      <h2 id="reset-title">Reset the whole game?</h2>
+      <p id="reset-text">Your money, packs and every card you have collected will be deleted. This cannot be undone.</p>
+      <div class="button-row">
+        <button type="submit" value="cancel" class="btn btn-small" autofocus>Keep playing</button>
+        <button type="submit" value="confirm" id="confirm-reset-btn" class="btn btn-small btn-danger">Delete everything</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>A student project by Syeda Tahira Hussnain. Pokémon card data and images come from the Pokémon TCG API. Pokémon is a trademark of its owners; this fan project is not affiliated with them.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
