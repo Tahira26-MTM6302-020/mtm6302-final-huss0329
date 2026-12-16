@@ -106,6 +106,6 @@ Data Storage:
 
 Browser Local Storage
 
-Author
+Author:
 
 Developed by Syeda Tahira Hussnain as part of the MTM6302 final project.
