@@ -1,230 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8" />
     <title>Gotta Scalp Em’ All</title>
+    <meta
+      name="description"
+      content="Earn virtual money, buy card packs, open them and build your collection. Works on phone and desktop."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="stylesheet" href="css/style.css" />
+   
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app">
+      <noscript
+        ><p class="empty-msg">This game needs JavaScript. Please turn it on and reload.</p></noscript
+      >
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
+      <!-- GAME SCREEN -->
+      <section id="gameView">
+        <header>
+          <div>
+            <h1>Gotta Scalp Em’ All</h1>
+            <p>Collect cards. Build your collection.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><small>Money</small><b id="sMoney">$0 / $100</b></div>
+            <div class="stat"><small>Packs</small><b id="sPacks">0 / max 5</b></div>
+          </div>
+        </header>
 
-<body>
+        <main class="game">
+          <div class="col l">
+            <h2>Your game</h2>
+            <button class="btn" id="bGet">Get $1<small>Earn virtual money</small></button>
+            <p class="note">Balance cap: $100</p>
+            <button class="btn" id="bBuy">Buy a pack<small id="priceTxt"></small></button>
+            <p class="note">Needs enough money and room for the pack.</p>
+          </div>
 
-<div class="shell">
-
-    <header class="topbar">
-        <a class="logo" href="#top">◉ GOTTA SCALP <b>EM’ ALL</b></a>
-
-        <nav>
-            <a href="#game">Play</a>
-            <a href="#collection">Collection <span id="nav-count">0</span></a>
-        </nav>
-    </header>
-
-    <main id="top">
-
-        <!-- HERO SECTION -->
-        <section class="hero">
-
-            <div>
-                <p class="eyebrow">YOUR CARD-COLLECTING ADVENTURE</p>
-
-                <h1>Gotta <em>Scalp</em><br>Em’ All!</h1>
-
-                <p>
-                    Earn coins, open mystery packs, and collect
-                    your favourite Pokémon.
-                </p>
-
-                <a class="btn primary" href="#game">Start collecting →</a>
+          <div class="col p">
+            <div class="pack" id="pack" aria-hidden="true">
+              <i>STARTER SET</i>
+              <img src="images/star.jpg" alt="" id="packArt" />
+              <span>Card pack</span>
             </div>
+            <p class="note" id="packNote">Your current pack</p>
+            <button class="btn main" id="bOpen">Open pack</button>
+          </div>
 
-            <div class="hero-card">
-                <small>NO. 025 · RARE</small>
+          <div class="col r">
+            <h2>Collection</h2>
+            <div class="stat tot"><small>Cards collected</small><b id="sCards">0 cards</b></div>
+            <button class="btn" id="bInv">View inventory<small>Open your card collection</small></button>
+            <button class="btn" id="bReset">Reset game<small>Clears money, packs and cards</small></button>
+          </div>
 
-                <img
-                    src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
-                    alt="Pikachu"
-                >
-
-                <h2>PIKACHU</h2>
-                <small>ELECTRIC TYPE</small>
+          <div class="f">
+            <div id="fb" role="status" aria-live="polite">
+              Welcome! Press Get $1 to start earning money.
             </div>
+            <div class="reveal" id="reveal" aria-label="Cards from your last pack"></div>
+          </div>
+        </main>
+      </section>
 
-        </section>
-
-
-        <!-- GAME SECTION -->
-        <section id="game">
-
-            <div class="heading">
-
-                <div>
-                    <p class="eyebrow">LET THE ADVENTURE BEGIN</p>
-                    <h2>Your game station</h2>
-                </div>
-
-                <div class="wallet">
-                    🪙
-                    <span>COINS</span>
-                    <strong id="balance">0</strong>
-                </div>
-
-            </div>
-
-
-            <div class="game-grid">
-
-                <!-- EARN COINS -->
-                <article class="panel">
-
-                    <span class="step">STEP 01</span>
-
-                    <h3>Earn coins</h3>
-
-                    <p>Click to earn one coin at a time.</p>
-
-                    <div class="progress">
-                        <div id="progress-fill"></div>
-                    </div>
-
-                    <small id="progress-label">0 / 100 coins</small>
-
-                    <button class="btn dark" id="earn-button">
-                        Earn 1 coin +
-                    </button>
-
-                </article>
-
-
-                <!-- BUY PACK -->
-                <article class="panel pack-panel">
-
-                    <span class="step">STEP 02</span>
-
-                    <h3>Buy a mystery pack</h3>
-
-                    <div class="pack-art">
-                        ✦
-                        <b>MYSTERY<br>PACK</b>
-                        <small>4 CARDS INSIDE</small>
-                    </div>
-
-                    <p>Cost: <b>10 coins</b> · Maximum 5 unopened packs</p>
-
-                    <button class="btn primary" id="buy-button">
-                        Buy a pack
-                    </button>
-
-                    <small>
-                        Unopened packs:
-                        <b id="pack-count">0</b>
-                    </small>
-
-                </article>
-
-
-                <!-- OPEN PACK -->
-                <article class="panel">
-
-                    <span class="step">STEP 03</span>
-
-                    <h3>Open your pack</h3>
-
-                    <p>
-                        Find 3 common cards and 1 rare card
-                        in every pack.
-                    </p>
-
-                    <div class="rarities">
-                        🟢 3 Common &nbsp; ⭐ 1 Rare
-                    </div>
-
-                    <button class="btn dark" id="open-button">
-                        Open a pack ✦
-                    </button>
-
-                </article>
-
-            </div>
-
-            <p id="feedback" class="feedback" role="status">
-                Welcome! Earn coins to get started.
-            </p>
-
-        </section>
-
-
-        <!-- PACK REVEAL -->
-        <section id="reveal-section" hidden>
-
-            <div class="heading">
-
-                <div>
-                    <p class="eyebrow">A NEW DISCOVERY</p>
-                    <h2>Your pack reveal</h2>
-                </div>
-
-            </div>
-
-            <div id="reveal-cards" class="cards-grid"></div>
-
-        </section>
-
-
-        <!-- COLLECTION -->
-        <section id="collection">
-
-            <div class="heading">
-
-                <div>
-                    <p class="eyebrow">ALL YOUR LITTLE TREASURES</p>
-
-                    <h2>
-                        Your collection
-                        <span class="count" id="collection-count">0</span>
-                    </h2>
-                </div>
-
-                <button class="btn outline" id="reset-button">
-                    Reset game ↻
-                </button>
-
-            </div>
-
-            <div id="inventory" class="cards-grid">
-
-                <div class="empty">
-                    Your collection is waiting!
-
-                    <br>
-
-                    <small>
-                        Open your first pack to see your cards here.
-                    </small>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <footer>
-        Made for collectors, dreamers & Pokémon fans.
-
-        <small>
-            Fan-made student project · Progress saves on this device.
-        </small>
-    </footer>
-
-</div>
-
-</body>
+      <!-- INVENTORY SCREEN -->
+      <section id="invView" hidden>
+        <div class="top">
+          <div>
+            <h1 style="font-size: 1.6rem">My inventory</h1>
+            <p class="note" id="invCount">0 cards collected · duplicates are shown as separate cards</p>
+          </div>
+          <button class="btn" id="bBack">Back to game</button>
+        </div>
+        <div class="tools">
+          <input id="q" type="search" placeholder="Search cards (optional)" aria-label="Search cards" />
+          <select id="sort" aria-label="Sort cards">
+            <option value="new">Sort: Newest first</option>
+            <option value="name">Sort: Name A–Z</option>
+            <option value="rar">Sort: Rarity</option>
+          </select>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="empty-msg" id="empty" hidden>
+          No cards yet. Open your first pack to start collecting!
+        </div>
+      </section>
+    </div>
+     <script src="js/script.js"></script>
+  </body>
 </html>
